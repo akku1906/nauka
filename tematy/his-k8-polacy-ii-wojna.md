@@ -17,37 +17,30 @@ wersja: 2026-11-28
 | 27 IX 1939 | Służba Zwycięstwu Polski (SZP), pierwsza organizacja konspiracyjna |
 | 28 IX 1939 | niemiecko-sowiecki traktat o granicach i przyjaźni, granica na **Bugu** |
 | 30 IX 1939 | Raczkiewicz prezydentem, Sikorski premierem i Naczelnym Wodzem |
-| XI 1939 | Związek Walki Zbrojnej (ZWZ); Akcja Specjalna „Kraków” |
-| II 1940 | początek deportacji Polaków w głąb ZSRS |
 | wiosna 1940 | akcja „AB” (Palmiry) |
 | IV–V 1940 | **zbrodnia katyńska** |
-| 1940 | Dywizjon 303 w bitwie o Anglię |
 | XII 1940 | Delegatura Rządu RP na Kraj |
 | 30 VII 1941 | **układ Sikorski–Majski** |
 | 14 II 1942 | ZWZ przemianowany na **Armię Krajową** (AK) |
-| do VIII 1942 | ewakuacja armii Andersa z ZSRS |
-| XI 1942 | początek wysiedleń z Zamojszczyzny |
 | 26 III 1943 | akcja pod Arsenałem |
 | IV 1943 | Niemcy ujawniają groby w Katyniu, ZSRS zrywa stosunki z rządem RP |
 | 19 IV – 16 V 1943 | powstanie w getcie warszawskim |
 | 4 VII 1943 | śmierć gen. Sikorskiego na Gibraltarze |
 | 11 VII 1943 | „krwawa niedziela” na Wołyniu |
-| I 1944 | początek akcji „Burza” |
-| 1 II 1944 | zamach na Franza Kutscherę |
 | V 1944 | Monte Cassino |
 | 1 VIII 1944 | **wybuch powstania warszawskiego** (godz. 17.00, „W”) |
 | 2 X 1944 | **kapitulacja powstania** |
 
 ## 1. Dwie okupacje
-**Podział.** 28 IX 1939 r. III Rzesza i ZSRS podpisały traktat o granicach i przyjaźni. Poprawił on pakt Ribbentrop-Mołotow: granicę między okupantami przesunięto z Wisły na **Bug**.
+**Podział.** Traktat o granicach i przyjaźni (28 IX 1939) przesunął granicę między okupantami z Wisły na **Bug**.
 - **Ziemie wcielone do III Rzeszy:** Pomorze Gdańskie (z Wolnym Miastem Gdańskiem), Suwalszczyzna, ziemia łódzka, część Wielkopolski, Mazowsza i Górnego Śląska.
-- **Generalne Gubernatorstwo (GG):** reszta ziem zajętych przez Niemców, z Warszawą, Lubelszczyzną i Małopolską. Rządził generalny gubernator **Hans Frank** z **Wawelu** w Krakowie.
+- **Generalne Gubernatorstwo (GG):** reszta, z Warszawą, Lubelszczyzną i Małopolską. Rządził **Hans Frank** z **Wawelu** w Krakowie.
 - W 1941 r. okręg białostocki włączono do Rzeszy, a do GG dołączono **Dystrykt Galicja** ze Lwowem.
 - Ziemie zajęte przez ZSRS po sfałszowanych wyborach (X 1939) wcielono do ZSRS.
 
-**Ziemie wcielone: germanizacja.** Masowe mordy, obozy, wysiedlenia (ok. 900 tys. Polaków), likwidacja polskich szkół, niemiecki język urzędowy. Od 1941 r. **niemiecka lista narodowościowa** (volkslista, 4 kategorie). Wpisanych nazywano pogardliwie **folksdojczami** (volksdeutsche).
+**Ziemie wcielone: germanizacja.** Mordy, wysiedlenia (ok. 900 tys. Polaków), likwidacja polskich szkół. Od 1941 r. **volkslista** (niemiecka lista narodowościowa); wpisanych nazywano pogardliwie **folksdojczami**.
 
-**GG: „rolnicze zaplecze” Rzeszy, Polacy jako niewolnicy.** Wolno było mówić po polsku. Zostały tylko szkoły podstawowe i zawodowe. Była polska policja „**granatowa**” i polskojęzyczna prasa okupanta, czyli „**gadzinówka**”.
+**GG: „rolnicze zaplecze” Rzeszy.** Język polski dozwolony, tylko szkoły podstawowe i zawodowe, policja „**granatowa**”, prasa okupanta po polsku, czyli „**gadzinówka**”.
 
 **Terror niemiecki: wyniszczyć elity.**
 - operacja „Tannenberg”: zamordowano kilkadziesiąt tysięcy Polaków. Miejsca kaźni: obóz **Stutthof** koło Gdańska, **Piaśnica** koło Wejherowa, **Fort VII** w Poznaniu;
@@ -58,15 +51,13 @@ wersja: 2026-11-28
 **Okupacja sowiecka: sowietyzacja**, czyli narzucanie komunizmu.
 - **paszportyzacja**: przymusowe obywatelstwo sowieckie (a z nim pobór do wojska);
 - **nacjonalizacja** (państwo zabiera majątek prywatny) i **kolektywizacja** (wspólne gospodarstwa, np. spółdzielnie);
-- represje wobec elit, kościoły zamieniane na magazyny, zamknięte polskie szkoły;
 - **łagry** (obozy pracy przymusowej) i **deportacje** od II 1940 do 1941 r., głównie do **Kazachstanu** i na **Syberię**. Przeprowadzało je **NKWD**.
 
-**Zbrodnia katyńska.** Polskich oficerów, policjantów i inteligencję, wziętych do niewoli we wrześniu 1939 r., trzymano w obozach w **Kozielsku, Starobielsku i Ostaszkowie**. Na wniosek Berii (szefa NKWD) **Stalin** rozkazał ich zabić. W **IV–V 1940** zamordowano ok. **22 tys.** osób w **Katyniu** koło Smoleńska, w **Charkowie** i w **Miednoje**.
+**Zbrodnia katyńska.** Jeńców z obozów w **Kozielsku, Starobielsku i Ostaszkowie** (oficerowie, policjanci, inteligencja) z rozkazu **Stalina** NKWD zamordowało w **IV–V 1940**: ok. **22 tys.** osób w **Katyniu**, **Charkowie** i **Miednoje**.
 
 ## 2. Władze polskie na uchodźstwie
-- Władze uciekły do Rumunii i zostały tam **internowane**. Mościcki wyznaczył następcę: **Władysław Raczkiewicz** został **prezydentem** (przysięga 30 IX 1939).
-- **Gen. Władysław Sikorski**: **premier i Naczelny Wódz**. Siedziba rządu: **Angers** we Francji, od 1940 r. **Londyn**.
-- **Armia we Francji** (85 tys.) walczyła w obronie Francji w 1940 r. i została rozbita. Część przedostała się do Wielkiej Brytanii.
+- Władze **internowano** w Rumunii. Mościcki wyznaczył następcę: prezydentem został **Władysław Raczkiewicz**, a premierem i Naczelnym Wodzem **gen. Władysław Sikorski** (30 IX 1939). Siedziba rządu: **Angers** we Francji, od 1940 r. **Londyn**.
+- **Armia we Francji** (85 tys.) została rozbita w 1940 r., część przedostała się do Wielkiej Brytanii.
 
 | formacja | dowódca | gdzie i kiedy |
 |---|---|---|
@@ -80,13 +71,9 @@ wersja: 2026-11-28
 
 > ORP „Błyskawica” jako jedyny okręt z tej wojny przetrwał do dziś. Jest muzeum w Gdyni.
 
-**Układ Sikorski–Majski, 30 VII 1941.** Po ataku Niemiec na ZSRS (22 VI 1941) Stalin trafił do koalicji antyhitlerowskiej.
-- przywrócenie stosunków dyplomatycznych i wzajemna pomoc przeciw Niemcom;
-- ZSRS uznaje, że postanowienia paktu Ribbentrop-Mołotow wobec Polski przestały obowiązywać;
-- **armia polska w ZSRS** i „amnestia” dla Polaków w łagrach.
-- Słabość układu: ani słowa o granicy z traktatu ryskiego (1921) ani o przeprosinach za 17 IX 1939.
+**Układ Sikorski–Majski, 30 VII 1941** (po ataku Niemiec na ZSRS 22 VI 1941): stosunki dyplomatyczne, wzajemna pomoc, unieważnienie ustaleń paktu Ribbentrop-Mołotow wobec Polski, **armia polska w ZSRS**, „amnestia” dla Polaków w łagrach. Bez słowa o granicy z traktatu ryskiego.
 
-**Armia Andersa.** Brakowało broni i jedzenia, nie zgłaszali się oficerowie (zginęli w Katyniu). Za zgodą Stalina armię ewakuowano do **VIII 1942** na Bliski Wschód (Iran).
+**Armia Andersa.** Brakowało broni i jedzenia, nie zgłaszali się oficerowie (zginęli w Katyniu). Do **VIII 1942** ewakuowano ją na Bliski Wschód.
 
 **Sprawa katyńska.** W **IV 1943** Niemcy ujawnili groby w Katyniu. Rząd RP poprosił o zbadanie sprawy **Międzynarodowy Czerwony Krzyż**. Stalin oskarżył Polaków o współpracę z Niemcami i **zerwał stosunki dyplomatyczne**.
 
@@ -101,7 +88,7 @@ wersja: 2026-11-28
 - komendanci: gen. **Stefan Rowecki „Grot”** (aresztowany VI 1943, zamordowany w Sachsenhausen w 1944 r.), potem gen. **Tadeusz Komorowski „Bór”**;
 - **mjr Henryk Dobrzański „Hubal”**: jeden z pierwszych oddziałów partyzanckich (Kielecczyzna), zginął w IV 1940 r.
 
-**Państwo w podziemiu.** Część cywilna to **Delegatura Rządu RP na Kraj** (XII 1940) z departamentami (ministerstwami): prasa podziemna, **tajne komplety** (tajne nauczanie szkół średnich i wyższych). Były też podziemne partie, **tajne sądy** (wyroki na zdrajców), **tajne radiostacje** i **kurierzy** do Londynu: **Jan Karski**, **Jan Nowak-Jeziorański**.
+**Państwo w podziemiu.** Część cywilna: **Delegatura Rządu RP na Kraj** (XII 1940). Były **tajne komplety** (tajne nauczanie), prasa podziemna, **tajne sądy**, radiostacje i **kurierzy** do Londynu: **Jan Karski**, **Jan Nowak-Jeziorański**.
 
 | walka zbrojna | walka cywilna |
 |---|---|
@@ -127,11 +114,11 @@ wersja: 2026-11-28
 - **Gwardia Ludowa** (GL, 1942) → **Armia Ludowa** (AL, I 1944): komuniści, zależni od Moskwy, poza Polskim Państwem Podziemnym.
 
 ## 4. Społeczeństwo pod okupacją
-- **Kolaboracja** była rzadka, żaden ważny polityk nie współpracował z Niemcami. Zdrajców skazywał sąd podziemny.
+- **Kolaboracja** była rzadka; zdrajców skazywał sąd podziemny.
 - **Opór cywilny**: fałszywe zaświadczenia lekarskie, fałszywe metryki chrztu dla Żydów, nielegalne radia, ulotki, bojkot kin („Tylko świnie siedzą w kinie”).
 - **Zamojszczyzna** (XI 1942 – VIII 1943): w ramach **Generalnego Planu Wschodniego** wysiedlono ok. 110 tys. Polaków, by osadzić tam Niemców. Bronił ich ruch oporu.
 
-**Zagłada Żydów (Holokaust).** Najpierw opaski z **gwiazdą Dawida**, zakaz jazdy komunikacją, zabranie majątku, **getta** (w getcie warszawskim stłoczono prawie pół miliona ludzi na ok. 3 km²). Od 1942 r. wywózki do **obozów zagłady** (np. Auschwitz-Birkenau). Zginęło ok. 3 mln obywateli polskich pochodzenia żydowskiego, przeżyło ok. 350 tys.
+**Zagłada Żydów (Holokaust).** Opaski z **gwiazdą Dawida**, odebranie majątku, **getta** (warszawskie: prawie pół miliona ludzi na ok. 3 km²), od 1942 r. **obozy zagłady** (np. Auschwitz-Birkenau). Zginęło ok. 3 mln polskich Żydów, przeżyło ok. 350 tys.
 
 **Powstanie w getcie warszawskim (19 IV – 16 V 1943).** Walczyła **Żydowska Organizacja Bojowa (ŻOB)** z **Mordechajem Anielewiczem**, ok. 1000 osób bez szans na zwycięstwo: chcieli zginąć w walce. Przeżył m.in. **Marek Edelman**. Na koniec Niemcy wysadzili **Wielką Synagogę** (16 V 1943).
 
@@ -149,15 +136,14 @@ wersja: 2026-11-28
 - walki **27 Wołyńskiej Dywizji Piechoty AK**; operacja „**Ostra Brama**” (VII 1944): zdobycie **Wilna** razem z Armią Czerwoną, akcja we **Lwowie**;
 - skutek: Sowieci aresztowali oficerów AK, żołnierzy rozbrajali i wcielali do armii Berlinga, opornych rozstrzeliwali lub zsyłali do łagrów. Plan się nie udał.
 
-**Dlaczego powstanie?** Kresy przepadły, a w Lublinie Stalin tworzył władzę komunistyczną. AK chciała wyzwolić Warszawę **przed wkroczeniem Sowietów** i przywitać ich jako gospodarz. Bezpośrednio: ewakuacja niemieckiej administracji, rozkaz Niemców, by 100 tys. mężczyzn kopało fortyfikacje, fałszywa wieść o sowieckich czołgach na Pradze.
+**Dlaczego powstanie?** „Burza” zawiodła, w Lublinie Stalin tworzył władzę komunistyczną. AK chciała wyzwolić Warszawę **przed wkroczeniem Sowietów**. Bezpośrednio: ewakuacja niemieckiej administracji, nakaz kopania fortyfikacji dla 100 tys. mężczyzn, fałszywa wieść o sowieckich czołgach na Pradze.
 
 **Przebieg.** Rozkaz: gen. **„Bór” Komorowski**. Start **1 VIII 1944, godz. 17.00** („**godzina W**”). Było ok. 50 tys. żołnierzy AK, ale tylko co dziesiąty miał broń. Hitler kazał zniszczyć miasto i wymordować mieszkańców (rzeź **Woli**). Barykady, przejścia **kanałami**, harcerska **poczta polowa** (list do 25 słów), radio „**Błyskawica**”, „**Biuletyn Informacyjny**” AK (najważniejsze pismo podziemia).
 
 **Mocarstwa.** **ZSRS** nie pomógł, bo chciał w Polsce własnych, komunistycznych władz; Armia Czerwona wstrzymała natarcie. **USA** nie naciskały Stalina (chciały jego pomocy przeciw Japonii). **Wielka Brytania** po prośbach gen. Sosnkowskiego wysyłała **zrzuty**; Sowieci długo nie pozwalali samolotom lądować na swoich lotniskach.
 
 **Koniec: 2 X 1944 kapitulacja**, po **63 dniach**. Żołnierzy AK Niemcy uznali za **jeńców wojennych**.
-- straty: ok. 18 tys. powstańców i 150 tys. cywilów zabitych; Niemcy: 16 tys. zabitych;
-- **80% zabudowy** zniszczone; po kapitulacji Niemcy wypędzili ludność i burzyli miasto;
+- straty: ok. 18 tys. powstańców i 150 tys. cywilów (Niemcy: 16 tys.); **80% zabudowy** zniszczone, potem Niemcy wypędzili ludność i burzyli miasto;
 - klęska wojskowa i polityczna, ale pamięć o bohaterstwie podtrzymywała dążenia niepodległościowe.
 
 # Zadania
@@ -559,42 +545,26 @@ Ułóż wydarzenia od najwcześniejszego.
 IX 1939, IV–V 1940, 30 VII 1941, 14 II 1942, IV 1943, VIII 1944.
 
 # Fiszki
-- {#hf01} 28 IX 1939 :: traktat o granicach i przyjaźni (III Rzesza i ZSRS), granica na Bugu
 - {#hf02} Generalne Gubernatorstwo :: część ziem zajętych przez Niemców, nie wcielona do Rzeszy; stolica Kraków, rządził Hans Frank z Wawelu
 - {#hf03} volkslista :: niemiecka lista narodowościowa (4 kategorie); wpisanych nazywano folksdojczami
 - {#hf04} gadzinówka :: polskojęzyczna prasa okupanta w GG
-- {#hf05} akcja „AB” :: wiosna 1940, mordowanie elit; Palmiry (Rataj, Kusociński)
-- {#hf06} Akcja Specjalna „Kraków” :: XI 1939, aresztowanie profesorów UJ i innych uczelni
 - {#hf07} paszportyzacja :: przymusowe nadawanie obywatelstwa sowieckiego
 - {#hf08} zbrodnia katyńska :: IV–V 1940, NKWD, ok. 22 tys. ofiar; Katyń, Charków, Miednoje
-- {#hf09} Władysław Raczkiewicz :: prezydent RP na uchodźstwie (od 30 IX 1939)
 - {#hf10} Władysław Sikorski :: premier i Naczelny Wódz; zginął na Gibraltarze 4 VII 1943
-- {#hf11} siedziby rządu na uchodźstwie :: Angers (Francja), od 1940 r. Londyn
 - {#hf12} układ Sikorski–Majski :: 30 VII 1941; stosunki z ZSRS, armia polska w ZSRS, „amnestia”
 - {#hf13} Władysław Anders :: armia w ZSRS, ewakuacja w 1942 r., 2. Korpus, Monte Cassino (V 1944)
 - {#hf14} Stanisław Maczek :: 1. Dywizja Pancerna, Falaise 1944, Breda
 - {#hf15} Stanisław Sosabowski :: 1. Samodzielna Brygada Spadochronowa, Arnhem 1944
 - {#hf16} Stanisław Kopański :: Strzelcy Karpaccy, Tobruk 1941
 - {#hf17} Zygmunt Berling :: 1. Dywizja Piechoty im. T. Kościuszki u boku Sowietów, Lenino 1943
-- {#hf18} Dywizjon 303 :: polscy lotnicy w bitwie o Anglię (1940)
-- {#hf19} kwiecień 1943 :: Niemcy ujawniają Katyń, ZSRS zrywa stosunki z rządem RP
-- {#hf20} Mikołajczyk i Sosnkowski :: premier i Naczelny Wódz po śmierci Sikorskiego
 - {#hf21} PPR i ZPP :: komuniści: PPR w kraju (1942), Związek Patriotów Polskich w ZSRS (1943, Wasilewska)
-- {#hf22} SZP → ZWZ → AK :: 27 IX 1939 → XI 1939 → 14 II 1942
 - {#hf23} „Grot” i „Bór” :: Stefan Rowecki (aresztowany 1943), potem Tadeusz Komorowski
-- {#hf24} Delegatura Rządu na Kraj :: XII 1940, cywilne władze Polskiego Państwa Podziemnego
 - {#hf25} Kedyw :: Kierownictwo Dywersji Komendy Głównej AK (Fieldorf)
 - {#hf26} cichociemni :: żołnierze szkoleni w Wielkiej Brytanii, zrzucani na spadochronach
-- {#hf27} akcja pod Arsenałem :: 26 III 1943, odbicie Jana Bytnara „Rudego”
-- {#hf28} akcja „Kutschera” :: 1 II 1944, zamach na dowódcę SS i policji w Warszawie
 - {#hf29} Bataliony Chłopskie :: ruch ludowy, ok. 170 tys., druga organizacja po AK
 - {#hf30} GL → AL :: komuniści (1942 → I 1944), zależni od Moskwy, poza PPP
 - {#hf31} „Żegota” :: Rada Pomocy Żydom; m.in. Irena Sendlerowa (ok. 2500 dzieci)
-- {#hf32} powstanie w getcie warszawskim :: 19 IV – 16 V 1943, ŻOB, Mordechaj Anielewicz
 - {#hf33} Witold Pilecki :: dobrowolnie w Auschwitz, raporty o obozie
 - {#hf34} Jan Karski :: kurier; był w getcie, powiadomił Wielką Brytanię i USA
-- {#hf35} rzeź wołyńska :: UPA, krwawa niedziela 11 VII 1943, ok. 100 tys. zabitych Polaków
 - {#hf36} akcja „Burza” :: od I 1944; walka z Niemcami, współpraca z Armią Czerwoną, władze jako gospodarz
-- {#hf37} „Ostra Brama” :: VII 1944, zdobycie Wilna przez AK z Armią Czerwoną
 - {#hf38} powstanie warszawskie :: 1 VIII – 2 X 1944, 63 dni; rozkaz „Bora”; godzina „W” = 17.00
-- {#hf39} straty powstania :: ok. 18 tys. powstańców i 150 tys. cywilów, 80% zabudowy
