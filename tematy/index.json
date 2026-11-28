@@ -32,6 +32,14 @@
       "klasa": 4,
       "wersja": "2026-11-19",
       "plik": "pol-k4-magiczne-drzewo-czerwone-krzeslo.md"
+    },
+    {
+      "id": "mat-e8-wyrazenia",
+      "tytul": "Wyrażenia algebraiczne i równania",
+      "przedmiot": "Matematyka",
+      "klasa": 8,
+      "wersja": "2026-11-28",
+      "plik": "mat-e8-wyrazenia.md"
     }
   ]
 }

@@ -36,6 +36,7 @@ Linia `---`, pary `klucz: wartość` po jednej w linii, linia `---`. Wartości s
 | `wersja` | tak | data `RRRR-MM-DD`. Porównywana tekstowo, więc zawsze z zerami (`2026-11-03`, nie `2026-11-3`). Podnoś przy każdej zmianie treści |
 | `tematyka` | nie | podtytuł na ekranie tematu |
 | `czas` | nie | czas pracy, np. `30 min` (używa generator PDF) |
+| `rodzaj` | nie | nazwa drugiego PDF-a, np. `sprawdzian`; bez klucza generator pisze „Kartkówka” (aplikacja pomija) |
 
 Inne klucze są dozwolone i pomijane przez aplikację.
 
