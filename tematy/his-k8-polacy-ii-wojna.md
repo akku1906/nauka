@@ -27,9 +27,15 @@ wersja: 2026-11-28
 | 19 IV – 16 V 1943 | powstanie w getcie warszawskim |
 | 4 VII 1943 | śmierć gen. Sikorskiego na Gibraltarze |
 | 11 VII 1943 | „krwawa niedziela” na Wołyniu |
+| 28 XI – 1 XII 1943 | konferencja w **Teheranie** |
+| 1 I 1944 | Krajowa Rada Narodowa (KRN) |
 | V 1944 | Monte Cassino |
+| 22 VII 1944 | **Manifest PKWN** |
 | 1 VIII 1944 | **wybuch powstania warszawskiego** (godz. 17.00, „W”) |
 | 2 X 1944 | **kapitulacja powstania** |
+| 19 I 1945 | rozwiązanie AK |
+| 4–11 II 1945 | konferencja w **Jałcie** |
+| VI 1945 | proces szesnastu w Moskwie; Tymczasowy Rząd Jedności Narodowej (TRJN) |
 
 ## 1. Dwie okupacje
 **Podział.** Traktat o granicach i przyjaźni (28 IX 1939) przesunął granicę między okupantami z Wisły na **Bug**.
@@ -56,13 +62,14 @@ wersja: 2026-11-28
 **Zbrodnia katyńska.** Jeńców z obozów w **Kozielsku, Starobielsku i Ostaszkowie** (oficerowie, policjanci, inteligencja) z rozkazu **Stalina** NKWD zamordowało w **IV–V 1940**: ok. **22 tys.** osób w **Katyniu**, **Charkowie** i **Miednoje**.
 
 ## 2. Władze polskie na uchodźstwie
-- Władze **internowano** w Rumunii. Mościcki wyznaczył następcę: prezydentem został **Władysław Raczkiewicz**, a premierem i Naczelnym Wodzem **gen. Władysław Sikorski** (30 IX 1939). Siedziba rządu: **Angers** we Francji, od 1940 r. **Londyn**.
+- Władze **internowano** w Rumunii. Mościcki wyznaczył następcę: prezydentem został **Władysław Raczkiewicz**, a premierem i Naczelnym Wodzem **gen. Władysław Sikorski** (30 IX 1939). Siedziba rządu: **Angers** we Francji, od VI 1940 **Londyn**.
 - **Armia we Francji** (85 tys.) została rozbita w 1940 r., część przedostała się do Wielkiej Brytanii.
 
 | formacja | dowódca | gdzie i kiedy |
 |---|---|---|
 | Dywizjon 303 (lotnicy) | m.in. por. Witold Urbanowicz | bitwa o Anglię, 1940 |
 | marynarka: ORP „Błyskawica”, „Grom”, „Burza”, „Orzeł”, „Wilk” | | Narwik 1940, Atlantyk |
+| Samodzielna Brygada Strzelców Podhalańskich | | Narwik, 1940 |
 | Samodzielna Brygada Strzelców Karpackich | gen. Stanisław Kopański | Tobruk, 1941 |
 | 1. Dywizja Piechoty im. T. Kościuszki | gen. Zygmunt Berling | Lenino 1943, Berlin 1945 |
 | 2. Korpus Polskich Sił Zbrojnych | gen. Władysław Anders | Monte Cassino, V 1944 |
@@ -129,7 +136,7 @@ wersja: 2026-11-28
 - **Witold Pilecki** dał się zamknąć w **Auschwitz** i pisał raporty o obozie; **Jan Karski** był w getcie i powiadomił władze Wielkiej Brytanii i USA. Alianci nie zareagowali;
 - **szmalcownicy** wydawali Żydów albo brali od nich pieniądze za milczenie; podziemie karało ich nawet śmiercią.
 
-**Rzeź wołyńska.** Pod koniec 1942 r. nacjonaliści ukraińscy (Stepan Bandera) utworzyli **Ukraińską Powstańczą Armię (UPA)**, zwaną **banderowcami**. Od II 1943 przeprowadzali **czystki etniczne** na Wołyniu. **Krwawa niedziela, 11 VII 1943**: napad na ok. 100 polskich wsi. Zginęło ok. **100 tys.** Polaków, ok. 300 tys. uciekło. Polacy tworzyli **oddziały samoobrony**.
+**Rzeź wołyńska.** Pod koniec 1942 r. nacjonaliści ukraińscy (Stepan Bandera) utworzyli **Ukraińską Powstańczą Armię (UPA)**, zwaną **banderowcami**. Od II 1943 przeprowadzali **czystki etniczne** na Wołyniu. **Krwawa niedziela, 11 VII 1943**: napad na ok. 100 polskich wsi. Rok później to samo w Galicji Wschodniej. W latach 1943–1944 zginęło ok. **100 tys.** Polaków, ok. 300 tys. uciekło. Polacy tworzyli **oddziały samoobrony**.
 
 ## 5. Akcja „Burza” i powstanie warszawskie
 **Akcja „Burza” (od I 1944)**: AK włącza się do walki z Niemcami, **współpracuje z Armią Czerwoną** i ujawnia polskie władze jako **gospodarza** wyzwolonych ziem.
@@ -145,6 +152,30 @@ wersja: 2026-11-28
 **Koniec: 2 X 1944 kapitulacja**, po **63 dniach**. Żołnierzy AK Niemcy uznali za **jeńców wojennych**.
 - straty: ok. 18 tys. powstańców i 150 tys. cywilów (Niemcy: 16 tys.); **80% zabudowy** zniszczone, potem Niemcy wypędzili ludność i burzyli miasto;
 - klęska wojskowa i polityczna, ale pamięć o bohaterstwie podtrzymywała dążenia niepodległościowe.
+
+## 6. Sprawa polska pod koniec wojny
+**Komuniści przejmują władzę.** W 1944 r. Armia Czerwona weszła na ziemie polskie, a Stalin tworzył podległe sobie władze.
+- **Krajowa Rada Narodowa (KRN)**, 1 I 1944, Warszawa: namiastka parlamentu, na czele **Bolesław Bierut** (sowiecki agent);
+- **Polski Komitet Wyzwolenia Narodowego (PKWN)**, utworzony w Moskwie, przewodniczący **Edward Osóbka-Morawski**. W **Manifeście PKWN (22 VII 1944)** ogłosił się jedynym legalnym rządem. Był całkowicie podległy Stalinowi. Siedziba: **Lublin**, stąd nazwa „**Polska Lubelska**”.
+
+**Wielka Trójka** (Stalin, Churchill, Roosevelt) decydowała o Polsce; decydujący głos miał Stalin.
+
+| Teheran, 28 XI – 1 XII 1943 | Jałta, 4–11 II 1945 |
+|---|---|
+| granice Polski przesunięte na zachód, między **linię Curzona** a **Odrę** | powstanie **Tymczasowy Rząd Jedności Narodowej** (komuniści i ludzie z emigracji) |
+| Polska w **sowieckiej strefie wpływów** | wybory „demokratyczne”, ale **bez międzynarodowej kontroli** |
+| ustalenia **tajne** | granica wschodnia na **linii Curzona**, ziemie na północy i zachodzie jako rekompensata |
+| | ustalenia **jawne**; rząd na uchodźstwie uznał je za **zdradę** zachodnich aliantów |
+
+**Rozprawa z podziemiem.**
+- **19 I 1945** gen. **Leopold Okulicki** rozwiązał AK, żeby chronić żołnierzy przed represjami.
+- 16 przywódców podziemia zaproszono na rozmowy, aresztowano i wywieziono do Moskwy. **Proces szesnastu** (VI 1945): zarzut szpiegostwa i dywersji; Okulicki dostał 10 lat, delegat rządu Jan Stanisław Jankowski 8 lat (obaj zmarli w więzieniu). Zachód nie zareagował.
+- Sowieci wywieźli ponad 30 tys. żołnierzy AK (V 1944 – V 1945). Na taki wypadek już w 1943 r. powstała tajna organizacja „**NIE**” (Fieldorf „Nil”). Plakat komunistów: „Olbrzym i zapluty karzeł reakcji”.
+- **1 VII 1945** Rada Jedności Narodowej ogłosiła **Testament Polski Walczącej** (ostatni akt Polskiego Państwa Podziemnego): żądała m.in. wycofania wojsk sowieckich, końca prześladowań i wolnych wyborów.
+
+**TRJN (VI 1945, ustalony w Moskwie).** Premier: **Edward Osóbka-Morawski**, wicepremierzy: **Władysław Gomułka** i **Stanisław Mikołajczyk** (pod koniec 1944 r. przestał być premierem rządu w Londynie). TRJN uznały m.in. ZSRS, USA i Wielka Brytania, czyli **przestały uznawać rząd na uchodźstwie**.
+
+> Straty: ok. 2,77 mln ofiar wśród ludności polskiej, z tego ok. 543 tys. zginęło w walkach, a ponad 2,2 mln to ofiary terroru okupantów (obozy, więzienia, egzekucje).
 
 # Zadania
 
@@ -532,6 +563,116 @@ Podaj dwa skutki powstania warszawskiego.
 ### Rozwiązanie
 Po 1 pkt za każdy, np.: ok. 18 tys. zabitych powstańców; ok. 150 tys. zabitych cywilów; zniszczenie ok. 80% zabudowy, a potem burzenie miasta przez Niemców; wypędzenie mieszkańców; klęska militarna i polityczna AK i rządu w Londynie; ułatwienie Sowietom przejęcia władzy; pamięć o bohaterach, która podtrzymywała dążenia niepodległościowe.
 
+## Polska Lubelska [1 pkt] {luka #h33}
+Manifest PKWN ogłoszono 22 lipca ___[1944] r. Siedzibą PKWN stało się miasto ___[Lublin].
+
+### Rozwiązanie
+1944, Lublin (stąd „Polska Lubelska”).
+
+## Władze i organy [2 pkt] {pary #h34}
+Dopasuj nazwę do opisu.
+| nazwa | opis |
+|---|---|
+| Krajowa Rada Narodowa | namiastka parlamentu z Bolesławem Bierutem na czele (1 I 1944) |
+| Polski Komitet Wyzwolenia Narodowego | ogłosił manifest 22 VII 1944 r. |
+| Tymczasowy Rząd Jedności Narodowej | powstał w VI 1945 r. na podstawie ustaleń z Jałty |
+| Rada Jedności Narodowej | polityczna reprezentacja państwa podziemnego, ogłosiła Testament Polski Walczącej |
+
+### Rozwiązanie
+KRN: Bierut. PKWN: manifest 22 VII 1944. TRJN: VI 1945, Jałta. Rada Jedności Narodowej: Testament Polski Walczącej (1 VII 1945).
+
+## Teheran i Jałta [2 pkt] {pf #h35}
+Oceń, czy zdanie jest prawdziwe, czy fałszywe.
+- [P] Ustalenia konferencji w Teheranie w sprawie Polski trzymano w tajemnicy.
+- [P] W Jałcie ustalono, że wschodnia granica Polski będzie oparta na linii Curzona.
+- [F] W Teheranie postanowiono utworzyć Tymczasowy Rząd Jedności Narodowej.
+- [F] Rząd na uchodźstwie przyjął decyzje jałtańskie jako sukces polskiej dyplomacji.
+
+### Rozwiązanie
+P, P, F, F. O utworzeniu TRJN zdecydowano w **Jałcie** (1945). Rząd na uchodźstwie uznał Jałtę za **zdradę** ze strony zachodnich aliantów.
+
+## Rozwiązanie AK [1 pkt] {quiz #h36}
+Armię Krajową rozwiązał 19 stycznia 1945 r.:
+- [x] gen. Leopold Okulicki
+- [ ] gen. Stefan Rowecki „Grot”
+  > Rowecki zginął w Sachsenhausen w 1944 r.
+- [ ] gen. August Emil Fieldorf „Nil”
+  > Fieldorf tworzył tajną organizację „NIE”.
+- [ ] gen. Władysław Anders
+  > Anders dowodził 2. Korpusem we Włoszech.
+
+### Rozwiązanie
+Okulicki, ostatni komendant główny AK. Chciał uchronić żołnierzy przed represjami.
+
+## Proces szesnastu [1 pkt] {quiz #h37}
+W procesie szesnastu w Moskwie (VI 1945) sądzono:
+- [x] przywódców Polskiego Państwa Podziemnego, aresztowanych po zaproszeniu na rozmowy
+- [ ] niemieckich zbrodniarzy wojennych
+  > Nazistów sądzono w Norymberdze. W Moskwie sądzono Polaków.
+- [ ] dowódców ŻOB z getta warszawskiego
+  > Przywódców podziemia polskiego oskarżono o szpiegostwo i dywersję.
+- [ ] członków PKWN za kontakty z Londynem
+  > PKWN był podległy Stalinowi.
+
+### Rozwiązanie
+16 przywódców podziemia, m.in. Okulickiego i Jankowskiego, oskarżono o szpiegostwo i dywersję. Zachód nie zareagował.
+
+## TRJN [1 pkt] {quiz #h38}
+Premierem Tymczasowego Rządu Jedności Narodowej został:
+- [x] Edward Osóbka-Morawski
+- [ ] Stanisław Mikołajczyk
+  > Mikołajczyk został wicepremierem.
+- [ ] Władysław Gomułka
+  > Gomułka też został wicepremierem.
+- [ ] Bolesław Bierut
+  > Bierut stał na czele Krajowej Rady Narodowej.
+
+### Rozwiązanie
+Osóbka-Morawski, wcześniej przewodniczący PKWN. Uznanie TRJN przez mocarstwa oznaczało koniec uznawania rządu na uchodźstwie.
+
+## Straty inteligencji [1 pkt] {quiz #h39}
+Tabela pokazuje straty polskiej inteligencji w czasie II wojny światowej.
+
+| grupa | liczba ofiar |
+|---|---|
+| naukowcy i nauczyciele | 9300 |
+| inżynierowie i technicy | 12 000 |
+| lekarze i farmaceuci | 9400 |
+| duchowieństwo | 2900 |
+| ekonomiści | 7900 |
+
+Najwięcej osób straciła grupa:
+- [x] inżynierów i techników
+- [ ] lekarzy i farmaceutów
+  > 9400 to mniej niż 12 000.
+- [ ] naukowców i nauczycieli
+  > 9300 to mniej niż 12 000.
+- [ ] ekonomistów
+  > 7900 to mniej niż 12 000.
+
+### Rozwiązanie
+Inżynierowie i technicy (12 000). Śmierć wykształconych ludzi utrudniła potem odbudowę kraju.
+
+## Straty Polaków [1 pkt]
+Według podręcznika w latach 1939–1945 zginęło ok. 2 770 000 osób z ludności polskiej, z tego 543 000 w bezpośrednich działaniach wojennych (żołnierze).
+
+Uzasadnij, że więcej Polaków zginęło z powodu terroru okupantów niż w walkach. Użyj liczb.
+[odp: 3]
+
+### Rozwiązanie
+2 770 000 − 543 000 = 2 227 000. Ofiar terroru (obozy, więzienia, egzekucje, pacyfikacje) było ponad 2,2 mln, czyli ponad czterokrotnie więcej niż poległych w walkach (1 pkt za porównanie z liczbami).
+
+## Koniec wojny po kolei [2 pkt] {kolejnosc #h40}
+Ułóż wydarzenia od najwcześniejszego.
+1. konferencja w Teheranie
+2. ogłoszenie Manifestu PKWN
+3. rozwiązanie Armii Krajowej
+4. konferencja w Jałcie
+5. proces szesnastu
+
+### Rozwiązanie
+XI–XII 1943, 22 VII 1944, 19 I 1945, II 1945, VI 1945.
+
 ## Chronologia całego działu [2 pkt] {kolejnosc #h32}
 Ułóż wydarzenia od najwcześniejszego.
 1. traktat o granicach i przyjaźni
@@ -540,23 +681,16 @@ Ułóż wydarzenia od najwcześniejszego.
 4. przekształcenie ZWZ w Armię Krajową
 5. powstanie w getcie warszawskim
 6. powstanie warszawskie
+7. powstanie Tymczasowego Rządu Jedności Narodowej
 
 ### Rozwiązanie
-IX 1939, IV–V 1940, 30 VII 1941, 14 II 1942, IV 1943, VIII 1944.
+IX 1939, IV–V 1940, 30 VII 1941, 14 II 1942, IV 1943, VIII 1944, VI 1945.
 
 # Fiszki
-- {#hf02} Generalne Gubernatorstwo :: część ziem zajętych przez Niemców, nie wcielona do Rzeszy; stolica Kraków, rządził Hans Frank z Wawelu
 - {#hf03} volkslista :: niemiecka lista narodowościowa (4 kategorie); wpisanych nazywano folksdojczami
-- {#hf04} gadzinówka :: polskojęzyczna prasa okupanta w GG
 - {#hf07} paszportyzacja :: przymusowe nadawanie obywatelstwa sowieckiego
 - {#hf08} zbrodnia katyńska :: IV–V 1940, NKWD, ok. 22 tys. ofiar; Katyń, Charków, Miednoje
-- {#hf10} Władysław Sikorski :: premier i Naczelny Wódz; zginął na Gibraltarze 4 VII 1943
 - {#hf12} układ Sikorski–Majski :: 30 VII 1941; stosunki z ZSRS, armia polska w ZSRS, „amnestia”
-- {#hf13} Władysław Anders :: armia w ZSRS, ewakuacja w 1942 r., 2. Korpus, Monte Cassino (V 1944)
-- {#hf14} Stanisław Maczek :: 1. Dywizja Pancerna, Falaise 1944, Breda
-- {#hf15} Stanisław Sosabowski :: 1. Samodzielna Brygada Spadochronowa, Arnhem 1944
-- {#hf16} Stanisław Kopański :: Strzelcy Karpaccy, Tobruk 1941
-- {#hf17} Zygmunt Berling :: 1. Dywizja Piechoty im. T. Kościuszki u boku Sowietów, Lenino 1943
 - {#hf21} PPR i ZPP :: komuniści: PPR w kraju (1942), Związek Patriotów Polskich w ZSRS (1943, Wasilewska)
 - {#hf23} „Grot” i „Bór” :: Stefan Rowecki (aresztowany 1943), potem Tadeusz Komorowski
 - {#hf25} Kedyw :: Kierownictwo Dywersji Komendy Głównej AK (Fieldorf)
@@ -567,4 +701,8 @@ IX 1939, IV–V 1940, 30 VII 1941, 14 II 1942, IV 1943, VIII 1944.
 - {#hf33} Witold Pilecki :: dobrowolnie w Auschwitz, raporty o obozie
 - {#hf34} Jan Karski :: kurier; był w getcie, powiadomił Wielką Brytanię i USA
 - {#hf36} akcja „Burza” :: od I 1944; walka z Niemcami, współpraca z Armią Czerwoną, władze jako gospodarz
-- {#hf38} powstanie warszawskie :: 1 VIII – 2 X 1944, 63 dni; rozkaz „Bora”; godzina „W” = 17.00
+- {#hf42} Teheran (1943) :: granica między linią Curzona a Odrą, Polska w sowieckiej strefie wpływów; tajne
+- {#hf43} Jałta (1945) :: TRJN, wybory bez kontroli, granica wschodnia na linii Curzona; jawne
+- {#hf44} Leopold Okulicki :: rozwiązał AK 19 I 1945; skazany w procesie szesnastu
+- {#hf45} proces szesnastu :: VI 1945, Moskwa, przywódcy Polskiego Państwa Podziemnego
+- {#hf46} TRJN :: VI 1945; premier Osóbka-Morawski, wicepremierzy Gomułka i Mikołajczyk
