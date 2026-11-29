@@ -162,8 +162,8 @@ def test_04_trwalosc_i_powtorka_bledow(ctx):
     try:
         start_z_klasa(ctx, s)
         nr1 = int(re.search(r'uruchomienie nr (\d+)', s.pg.inner_text('#status')).group(1))
-        zle = {'mat-e8-liczby': ['k01', 'k03'], 'mat-e8-figury': ['g07'], 'mat-e8-wyrazenia': ['w01', 'w10'], 'his-k8-polacy-ii-wojna': ['h02', 'h07']}
-        dobre = {'mat-e8-liczby': ['k04'], 'mat-e8-figury': ['g03'], 'mat-e8-wyrazenia': ['w04'], 'his-k8-polacy-ii-wojna': ['h01']}
+        zle = {'mat-e8-liczby': ['k01', 'k03'], 'mat-e8-figury': ['g07'], 'mat-e8-wyrazenia': ['w01', 'w10'], 'his-k8-polacy-ii-wojna': ['h02', 'h07'], 'his-k8-polacy-ii-wojna-test2': ['t03', 't07']}
+        dobre = {'mat-e8-liczby': ['k04'], 'mat-e8-figury': ['g03'], 'mat-e8-wyrazenia': ['w04'], 'his-k8-polacy-ii-wojna': ['h01'], 'his-k8-polacy-ii-wojna-test2': ['t01']}
         for temat in ID_KL8:
             dane = {z['id']: z for z in s.zadania(temat)}
             for zid, ok in [(z, False) for z in zle[temat]] + [(z, True) for z in dobre[temat]]:
@@ -214,8 +214,10 @@ def test_05_offline_po_jednym_starcie(ctx):
         for temat in ID_KL8:
             s.ekran('#/', url)
             s.pg.click(f'[data-temat="{temat}"]')
-            s.pg.click('[data-w="kompendium"]')
-            s.pg.wait_for_selector('.doc h2')
+            # FORMAT.md: sekcja może nie istnieć; temat bez kompendium (np. test) ma wyszarzony przycisk
+            if s.pg.is_enabled('[data-w="kompendium"]'):
+                s.pg.click('[data-w="kompendium"]')
+                s.pg.wait_for_selector('.doc h2')
             z = s.zadania(temat)[0]
             otworz_zadanie(s, url, temat, z['id'])
             odpowiedz(s, z, True)
