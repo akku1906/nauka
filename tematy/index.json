@@ -72,6 +72,14 @@
       "klasa": 4,
       "wersja": "2026-12-05",
       "plik": "ang-k4-u2-nazwy-ubran.md"
+    },
+    {
+      "id": "mat-k4-figury",
+      "tytul": "Figury geometryczne",
+      "przedmiot": "Matematyka",
+      "klasa": 4,
+      "wersja": "2026-12-05",
+      "plik": "mat-k4-figury.md"
     }
   ]
 }
