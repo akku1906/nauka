@@ -549,7 +549,7 @@ function record(id,ok){
 function doPowtorki(p){
   const now=Date.now(),widziane=(lista,temat)=>lista.map(x=>{const e=Z.items[itemKey(temat,x.id)];return e?{x,d:harm(e).d}:null;}).filter(Boolean);
   const zad=widziane(checkable(p),p.id),kar=widziane(p.cards,p.id);
-  const dueNow=a=>a.filter(o=>o.d<=now).sort((a,b)=>a.d-b.d).map(o=>o.x);
+  const dueNow=a=>shuffle(a.filter(o=>o.d<=now)).sort((a,b)=>a.d-b.d).map(o=>o.x); // losowa kolejność w obrębie tego samego dnia terminu
   const pozniej=[...zad,...kar].filter(o=>o.d>now).map(o=>o.d);
   return {tasks:dueNow(zad),cards:dueNow(kar),next:pozniej.length?Math.min(...pozniej):null};
 }
@@ -559,7 +559,7 @@ const mastered=(x,temat=CUR)=>{const s=Z.items[itemKey(temat,x.id)];return s&&s.
 function postepTematu(p){const all=[...checkable(p),...p.cards];return {done:all.filter(x=>mastered(x,p.id)).length,all:all.length};}
 
 /* ============ trwałość, wersja, aktualizacje ============ */
-const WERSJA='2026-12-12.b1e72c3a';
+const WERSJA='2026-12-12.83e9e2d2';
 let TRWALA=null;
 async function trwalosc(){
   if(!(navigator.storage&&navigator.storage.persist)){TRWALA='brak';odswiezStatus();return;}

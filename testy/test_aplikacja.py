@@ -993,3 +993,71 @@ def test_24_dobre_odpowiedzi_tego_samego_dnia_nie_odsuwaja_powtorki(ctx):
         s.bez_bledow()
     finally:
         s.zamknij()
+
+
+def _symulacja_powtorek(ctx, start):
+    """Cała ścieżka jednego zadania od pierwszej dobrej odpowiedzi do stopnia 5, z zegarem ustawianym na kolejne terminy.
+    Oczekiwane terminy liczy niezależnie Python (zoneinfo), więc test obejmuje też zmianę czasu w Europe/Warsaw."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo('Europe/Warsaw')
+    odstepy = [0, 1, 3, 7, 14, 30]
+
+    def o_godz(data, godz=10):
+        return dt.datetime(data.year, data.month, data.day, godz, tzinfo=tz)
+
+    def poczatek(data):
+        return int(dt.datetime(data.year, data.month, data.day, tzinfo=tz).timestamp() * 1000)
+
+    s = ctx.strona(timezone_id='Europe/Warsaw')
+    try:
+        temat = 'mat-e8-liczby'
+        data = start
+        s.pg.clock.set_fixed_time(o_godz(data))
+        start_z_klasa(ctx, s)
+        z = s.zadania(temat)[3]
+
+        def odp(dobrze):
+            otworz_zadanie(s, ctx.url, temat, z['id'])
+            odpowiedz(s, z, dobrze)
+            s.pg.click('[data-akcja="sprawdz"]')
+            s.pg.wait_for_selector('.verdict')
+            return s.wpis(temat, z['id'])
+
+        def do_powtorki():
+            return s.pg.evaluate("t=>nauka.doPowtorki(nauka.tematy[t]).tasks.length", temat)
+
+        w = odp(True)
+        sprawdz(w['s'] == 1 and w['d'] == poczatek(data + dt.timedelta(days=1)), f'{data}: pierwsza odpowiedź {w}')
+        for stopien in range(2, 6):
+            nastepna = data + dt.timedelta(days=odstepy[stopien - 1])
+            s.pg.clock.set_fixed_time(o_godz(nastepna - dt.timedelta(days=1), 23))
+            sprawdz(do_powtorki() == 0, f'{nastepna - dt.timedelta(days=1)}: dzień przed terminem nie powinien dawać powtórki')
+            if stopien == 3:
+                przed = odp(True)  # dobra odpowiedź przed terminem nie zmienia stopnia ani terminu
+                sprawdz(przed['s'] == 2 and przed['d'] == poczatek(nastepna), f'odpowiedź przed terminem: {przed}')
+            s.pg.clock.set_fixed_time(o_godz(nastepna, 0) if stopien == 4 else o_godz(nastepna))
+            sprawdz(do_powtorki() == 1, f'{nastepna}: w dniu terminu zadanie ma być do powtórki')
+            w = odp(True)
+            oczek = poczatek(nastepna + dt.timedelta(days=odstepy[stopien]))
+            sprawdz(w['s'] == stopien and w['d'] == oczek, f'{nastepna}: stopień {stopien}, zapis {w}, oczekiwano d={oczek}')
+            data = nastepna
+        nastepna = data + dt.timedelta(days=30)
+        s.pg.clock.set_fixed_time(o_godz(nastepna))
+        w = odp(True)
+        sprawdz(w['s'] == 5 and w['d'] == poczatek(nastepna + dt.timedelta(days=30)), f'stopień 5 jest sufitem: {w}')
+        w = odp(False)
+        sprawdz(w['s'] == 0 and w['d'] == 0 and do_powtorki() == 1, f'błąd wraca do powtórki od razu: {w}')
+        s.bez_bledow()
+    finally:
+        s.zamknij()
+
+
+def test_25_symulacja_powtorek_z_przejsciem_czasu_zimowego(ctx):
+    import datetime as dt
+    _symulacja_powtorek(ctx, dt.date(2026, 10, 20))  # 25.10.2026 czas zmienia się z letniego na zimowy
+
+
+def test_26_symulacja_powtorek_z_przejsciem_czasu_letniego(ctx):
+    import datetime as dt
+    _symulacja_powtorek(ctx, dt.date(2027, 3, 20))  # 28.03.2027 czas zmienia się z zimowego na letni
