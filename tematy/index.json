@@ -80,6 +80,14 @@
       "klasa": 4,
       "wersja": "2026-12-05",
       "plik": "mat-k4-figury.md"
+    },
+    {
+      "id": "chem8-kwasy-poprawa",
+      "tytul": "Kwasy — poprawa sprawdzianu",
+      "przedmiot": "Chemia",
+      "klasa": 8,
+      "wersja": "2026-12-12",
+      "plik": "chem8-kwasy-poprawa.md"
     }
   ]
 }
