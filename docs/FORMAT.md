@@ -246,4 +246,6 @@ Nie jest częścią formatu tematu, ale opisuję go tutaj, bo przenosi dane mię
 }
 ```
 
-`n` to liczba podejść, `ok` liczba dobrych, `box` pudełko powtórek 0–5, `last` wynik ostatniego podejścia (1 albo 0), `t` czas ostatniego podejścia w milisekundach. Import przyjmuje też stary eksport wersji jednoplikowej `{"eksport": ..., "stan": {"items": {"temat/id": ...}, "launches": n, "first": ...}}`, w którym fiszki mają klucze `temat/f:id`.
+`n` to liczba podejść, `ok` liczba dobrych, `box` liczba dobrych odpowiedzi z rzędu do 5 (na jej podstawie liczy się „opanowane”, czyli `box` co najmniej 2), `last` wynik ostatniego podejścia (1 albo 0), `t` czas ostatniego podejścia w milisekundach.
+
+Dwa pola są opcjonalne i dotyczą powtórek rozłożonych w czasie: `s` to stopień powtórek 0–5, a `d` to termin, czyli znacznik czasu początku dnia, od którego element jest „do powtórki” (0 oznacza „od razu”, tak jest po błędzie). Odstępy dla stopni 0–5 to 0, 1, 3, 7, 14 i 30 dni. Poprawna odpowiedź podnosi stopień tylko wtedy, gdy termin już minął, więc kilka dobrych odpowiedzi tego samego dnia nie odsuwa powtórki. Wpis bez `s` i `d` (zapis sprzed tej funkcji, stary eksport) dostaje stopień z `box`, a termin liczony od dnia z `t`. Dlatego nie potrzeba migracji, a starsza aplikacja po imporcie nowszego pliku po prostu ignoruje te dwa pola. Import przyjmuje też stary eksport wersji jednoplikowej `{"eksport": ..., "stan": {"items": {"temat/id": ...}, "launches": n, "first": ...}}`, w którym fiszki mają klucze `temat/f:id`.

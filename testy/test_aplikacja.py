@@ -879,3 +879,117 @@ def test_21_aktualizacja_z_wersji_produkcyjnej_zachowuje_zapis(ctx):
     finally:
         s.zamknij()
         srv.stop()
+
+
+# ---------------------------------------------------------------- powtórki rozłożone w czasie
+JS_DZIEN = "n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n).getTime()}"
+
+
+def test_22_harmonogram_odstepy_i_stary_zapis(ctx):
+    s = ctx.strona()
+    try:
+        s.idz(ctx.url)
+        r = s.pg.evaluate("""()=>{
+            const dz=n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n).getTime()};
+            const DAY=86400000,now=Date.now();
+            return {
+              odstepy:nauka.ODSTEPY,
+              // stary wpis bez pól s i d: stopień z box, termin liczony od dnia ostatniej odpowiedzi
+              box3:nauka.harm({n:3,ok:3,box:3,last:1,t:now-3*DAY}),
+              box1:nauka.harm({n:1,ok:1,box:1,last:1,t:now}),
+              box5:nauka.harm({n:6,ok:6,box:5,last:1,t:now}),
+              blad:nauka.harm({n:2,ok:1,box:0,last:0,t:now}),
+              nowy:nauka.harm({s:2,d:123}),
+              oczek:{box3:dz(-3+7),box1:dz(1),box5:dz(30)}
+            }}""")
+        sprawdz(r['odstepy'] == [0, 1, 3, 7, 14, 30], f'odstępy {r["odstepy"]}')
+        sprawdz(r['box3'] == {'s': 3, 'd': r['oczek']['box3']}, f'box 3 sprzed 3 dni: {r["box3"]}')
+        sprawdz(r['box1'] == {'s': 1, 'd': r['oczek']['box1']}, f'box 1 z dziś: {r["box1"]}')
+        sprawdz(r['box5'] == {'s': 5, 'd': r['oczek']['box5']}, f'box 5: {r["box5"]}')
+        sprawdz(r['blad'] == {'s': 0, 'd': 0}, f'błąd ma być do powtórki od razu: {r["blad"]}')
+        sprawdz(r['nowy'] == {'s': 2, 'd': 123}, 'wpis z polami s i d ma być użyty bez zmian')
+        s.bez_bledow()
+    finally:
+        s.zamknij()
+
+
+def test_23_powtorka_na_dzis_ekran_sesja_i_zapis(ctx):
+    s = ctx.strona()
+    try:
+        start_z_klasa(ctx, s)
+        temat = 'mat-e8-liczby'
+        dane = s.zadania(temat)
+        z1, z2 = dane[0]['id'], dane[1]['id']
+        fiszka = s.pg.evaluate("t=>nauka.tematy[t].cards[0].id", temat)
+        s.pg.evaluate("""([t,z1,z2,f])=>{
+            const DAY=86400000,now=Date.now(),put=(id,o)=>localStorage.setItem('nauka:'+t+':'+id,JSON.stringify(o));
+            put(z1,{n:2,ok:2,box:1,last:1,t:now-3*DAY});      // stary wpis, termin minął
+            put(z2,{n:1,ok:1,box:1,last:1,t:now});            // zrobione dziś, termin jutro
+            put(f,{n:2,ok:2,box:2,last:1,t:now-10*DAY});      // fiszka po terminie
+        }""", [temat, z1, z2, fiszka])
+        s.pg.reload()
+        s.pg.wait_for_selector('main#app > *:not(p.counter)')
+        s.ekran('#/', ctx.url)
+        s.pg.wait_for_selector(f'[data-temat="{temat}"]')
+        sprawdz('powtórka: 2' in s.pg.inner_text(f'[data-temat="{temat}"]'), 'licznik powtórek na liście: ' + s.pg.inner_text(f'[data-temat="{temat}"]'))
+        s.ekran(f'#/t/{temat}', ctx.url)
+        s.pg.wait_for_selector('[data-w="powtorka"]')
+        txt = s.pg.inner_text('[data-w="powtorka"]')
+        sprawdz('1 zadanie' in txt and '1 fiszka' in txt, f'opis powtórki: „{txt}”')
+        s.pg.click('[data-w="powtorka"]')
+        s.pg.wait_for_selector('.task')
+        sprawdz(s.pg.get_attribute('.task', 'data-id') == z1 and s.pg.inner_text('.counter').endswith('z 1'), 'sesja ma zawierać tylko zadanie po terminie')
+        odpowiedz(s, next(z for z in dane if z['id'] == z1), True)
+        s.pg.click('[data-akcja="sprawdz"]')
+        s.pg.wait_for_selector('.verdict')
+        w = s.wpis(temat, z1)
+        oczek = s.pg.evaluate(JS_DZIEN, 3)
+        sprawdz(w['s'] == 2 and w['d'] == oczek and w['box'] == 2 and w['n'] == 3, f'zapis po poprawnej powtórce: {w}, oczekiwano s=2, d={oczek}')
+        sprawdz(s.wpis(temat, z2) == {'n': 1, 'ok': 1, 'box': 1, 'last': 1, 't': s.wpis(temat, z2)['t']}, 'zadanie przed terminem nie powinno się zmienić')
+        s.pg.click('[data-akcja="dalej"]')
+        s.pg.wait_for_selector('button:has-text("Powtórka na dziś (1)")')
+        s.pg.click('button:has-text("Powtórka na dziś (1)")')
+        s.pg.wait_for_selector('.card .front')
+        sprawdz(s.pg.inner_text('.counter').endswith('z 1'), 'seria fiszek ma mieć jedną kartę')
+        s.pg.click('.card .actions button')
+        s.pg.click('.card .actions button:has-text("Umiem")')
+        s.pg.wait_for_selector('h1:has-text("Koniec fiszek")')
+        s.pg.click('button:has-text("Na początek")')
+        s.pg.wait_for_selector('[data-w="powtorka"]')
+        sprawdz(s.pg.is_disabled('[data-w="powtorka"]'), 'po powtórce pozycja ma być wyłączona')
+        sprawdz('najbliższa jutro' in s.pg.inner_text('[data-w="powtorka"]'), s.pg.inner_text('[data-w="powtorka"]'))
+        s.bez_bledow()
+    finally:
+        s.zamknij()
+
+
+def test_24_dobre_odpowiedzi_tego_samego_dnia_nie_odsuwaja_powtorki(ctx):
+    s = ctx.strona()
+    try:
+        start_z_klasa(ctx, s)
+        temat = 'mat-e8-liczby'
+        dane = s.zadania(temat)
+        z = dane[2]
+
+        def odp(dobrze):
+            otworz_zadanie(s, ctx.url, temat, z['id'])
+            odpowiedz(s, z, dobrze)
+            s.pg.click('[data-akcja="sprawdz"]')
+            s.pg.wait_for_selector('.verdict')
+            return s.wpis(temat, z['id'])
+
+        jutro = s.pg.evaluate(JS_DZIEN, 1)
+        a = odp(True)
+        sprawdz(a['s'] == 1 and a['d'] == jutro, f'pierwsza dobra odpowiedź: {a}')
+        b = odp(True)
+        sprawdz(b['s'] == 1 and b['d'] == jutro and b['box'] == 2 and b['n'] == 2, f'druga dobra tego samego dnia: {b}')
+        c = odp(False)
+        sprawdz(c['s'] == 0 and c['d'] == 0 and c['box'] == 0 and c['last'] == 0, f'błąd: {c}')
+        # wpis z nowymi polami przechodzi przez eksport i import bez zmian
+        eksport = s.pg.evaluate("()=>nauka.stanDoEksportu()")
+        sprawdz(eksport['postep'][f'{temat}:{z["id"]}']['s'] == 0, 'eksport zawiera pola s i d')
+        imp = s.pg.evaluate("t=>nauka.odczytajPostep(JSON.stringify(nauka.stanDoEksportu())).items", temat)
+        sprawdz(imp[f'{temat}:{z["id"]}']['d'] == 0, 'import czyta pola s i d')
+        s.bez_bledow()
+    finally:
+        s.zamknij()

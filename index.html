@@ -143,6 +143,7 @@ select{font:inherit;font-size:16px;padding:6px;min-height:44px;max-width:100%;co
 .topic .t{display:block}
 .topic small{display:block;color:var(--muted);font-size:14px}
 .badge{display:inline-block;border:1px solid var(--muted);border-radius:10px;padding:0 7px;font-size:12px;line-height:18px}
+.badge.due{border-color:var(--green);color:var(--green);font-weight:600}
 .seg{display:flex;gap:10px;flex-wrap:wrap}
 .seg button{min-height:44px;min-width:110px;border:1.5px solid var(--line);background:transparent;border-radius:8px;padding:8px 16px;font-size:17px}
 .seg button.sel{background:var(--marker);color:var(--markerInk);border-color:var(--marker)}
@@ -524,16 +525,41 @@ const dlaKlasy=p=>p.origin==='z pliku'||!p.meta.klasa||String(p.meta.klasa)===kl
 const P=()=>PKGS[CUR];
 const key=id=>itemKey(CUR,id);
 const st=id=>Z.items[key(id)]||null;
+/* ---- powtórki rozłożone w czasie ----
+   Wpis postępu ma dwa pola opcjonalne: s (stopień 0 do 5) i d (termin: znacznik czasu początku dnia, od którego element jest „do powtórki”).
+   Starszy wpis bez nich dostaje stopień z pola box i termin liczony od t, więc zapis nie wymaga migracji.
+   Poprawna odpowiedź podnosi stopień tylko wtedy, gdy termin minął. Dzięki temu kilka dobrych odpowiedzi tego samego dnia nie odsuwa powtórki. */
+const ODSTEPY=[0,1,3,7,14,30]; // dni do następnej powtórki dla stopnia 0 do 5
+const DZIEN=86400000,SERIA_POWTORKI=15;
+function poczatekDnia(ts,dni=0){const d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+dni).getTime();}
+function harm(e){
+  if(e.s!=null&&e.d!=null)return {s:e.s,d:e.d};
+  const s=Math.min(5,Math.max(0,+e.box||0));
+  return {s,d:e.last===0||!e.t?0:poczatekDnia(e.t,ODSTEPY[s])};
+}
 function record(id,ok){
   const k=key(id);const s=Z.items[k]||{n:0,ok:0,box:0,last:null,t:0};
-  s.n++;if(ok)s.ok++;s.box=ok?Math.min(5,s.box+1):0;s.last=ok?1:0;s.t=Date.now();Z.items[k]=s;zapiszWpis(k);
+  const hm=s.n?harm(s):{s:0,d:0},now=Date.now();
+  s.n++;if(ok)s.ok++;s.box=ok?Math.min(5,s.box+1):0;s.last=ok?1:0;s.t=now;
+  if(!ok){s.s=0;s.d=0;}
+  else if(now>=hm.d){s.s=Math.min(5,hm.s+1);s.d=poczatekDnia(now,ODSTEPY[s.s]);}
+  else{s.s=hm.s;s.d=hm.d;}
+  Z.items[k]=s;zapiszWpis(k);
 }
+function doPowtorki(p){
+  const now=Date.now(),widziane=(lista,temat)=>lista.map(x=>{const e=Z.items[itemKey(temat,x.id)];return e?{x,d:harm(e).d}:null;}).filter(Boolean);
+  const zad=widziane(checkable(p),p.id),kar=widziane(p.cards,p.id);
+  const dueNow=a=>a.filter(o=>o.d<=now).sort((a,b)=>a.d-b.d).map(o=>o.x);
+  const pozniej=[...zad,...kar].filter(o=>o.d>now).map(o=>o.d);
+  return {tasks:dueNow(zad),cards:dueNow(kar),next:pozniej.length?Math.min(...pozniej):null};
+}
+function kiedy(ts){const n=Math.round((poczatekDnia(ts)-poczatekDnia(Date.now()))/DZIEN);return n<=1?'jutro':n===2?'pojutrze':'za '+pl(n,'dzień','dni','dni');}
 const checkable=(p=P())=>p.tasks.filter(t=>CHECKABLE.includes(t.typ));
 const mastered=(x,temat=CUR)=>{const s=Z.items[itemKey(temat,x.id)];return s&&s.box>=2;};
 function postepTematu(p){const all=[...checkable(p),...p.cards];return {done:all.filter(x=>mastered(x,p.id)).length,all:all.length};}
 
 /* ============ trwałość, wersja, aktualizacje ============ */
-const WERSJA='2026-11-07.7b759ff8';
+const WERSJA='2026-12-12.b1e72c3a';
 let TRWALA=null;
 async function trwalosc(){
   if(!(navigator.storage&&navigator.storage.persist)){TRWALA='brak';odswiezStatus();return;}
@@ -606,6 +632,7 @@ function render(){
       case 'kartka':if(p.tasks.some(t=>t.typ==='pisemne'))return showWritten();break;
       case 'fiszki':if(p.cards.length)return flash(p.cards);break;
       case 'cwiczenia':if(ch.length)return session('cw',pickPractice());break;
+      case 'powtorka':{const w=doPowtorki(p);if(w.tasks.length)return session('cw',w.tasks.slice(0,SERIA_POWTORKI));if(w.cards.length)return flash(w.cards.slice(0,SERIA_POWTORKI));break;}
       case 'bledy':{const e=bledy();if(e.tasks.length)return session('cw',shuffle(e.tasks));if(e.cards.length)return flash(e.cards);break;}
       case 'sprawdzian':if(ch.length)return session('test',shuffle(ch).slice(0,10));break;
       case 'zadanie':{const t=ch.find(x=>x.id===r[3]);if(t)return session('cw',[t]);break;}
@@ -633,8 +660,8 @@ function lista(){
   if(!ps.some(p=>p.origin!=='z pliku')&&!nied.length)app.append(h('div','empty','<p><strong>Tematy wkrótce.</strong></p><p>Dla klasy '+esc(klasa())+' nie ma jeszcze tematów. Pojawią się tutaj same, gdy zostaną dodane.</p>'));
   const menu=h('div','menu topics');
   for(const p of ps){
-    const pr=postepTematu(p);
-    const b=btn('<span><span class="t">'+inline(p.meta.tytul||p.id)+'</span><small>'+esc(p.meta.przedmiot||'')+(p.origin==='z pliku'?' · <span class="badge">z pliku</span>':'')+'</small></span><span>'+pr.done+' z '+pr.all+'</span>','topic',()=>go(topicHash(p.id)));
+    const pr=postepTematu(p),dp=doPowtorki(p),nd=dp.tasks.length+dp.cards.length;
+    const b=btn('<span><span class="t">'+inline(p.meta.tytul||p.id)+'</span><small>'+esc(p.meta.przedmiot||'')+(p.origin==='z pliku'?' · <span class="badge">z pliku</span>':'')+(nd?' · <span class="badge due">powtórka: '+nd+'</span>':'')+'</small></span><span>'+pr.done+' z '+pr.all+'</span>','topic',()=>go(topicHash(p.id)));
     b.dataset.temat=p.id;menu.append(b);
   }
   for(const t of nied){const b=btn('<span><span class="t">'+esc(t.tytul||t.id)+'</span><small>niedostępny bez internetu</small></span><span></span>','topic',null);b.disabled=true;menu.append(b);}
@@ -771,7 +798,9 @@ function home(){
   app.append(prog);
   const e=bledy(p),written=p.tasks.filter(t=>t.typ==='pisemne'),ch=checkable(p);
   const menu=h('div','menu');
+  const pw=doPowtorki(p),npw=pw.tasks.length+pw.cards.length;
   const item=(label,count,w,dis)=>{const b=btn('<span>'+label+'</span><span>'+count+'</span>',null,()=>go(topicHash()+'/'+w));b.dataset.w=w;if(dis)b.disabled=true;menu.append(b);};
+  item('Powtórka na dziś',npw?(pw.tasks.length?pl(pw.tasks.length,'zadanie','zadania','zadań'):'')+(pw.tasks.length&&pw.cards.length?', ':'')+(pw.cards.length?pl(pw.cards.length,'fiszka','fiszki','fiszek'):''):(pw.next?'najbliższa '+kiedy(pw.next):'jeszcze nic do powtórki'),'powtorka',!npw);
   item('Kompendium',pl(p.chapters.length,'dział','działy','działów'),'kompendium',!p.chapters.length);
   item('Fiszki',pl(p.cards.length,'karta','karty','kart'),'fiszki',!p.cards.length);
   item('Ćwiczenia',pl(ch.length,'zadanie','zadania','zadań'),'cwiczenia',!ch.length);
@@ -944,6 +973,8 @@ function session(mode,list){
     const a=h('div','actions');a.append(btn('Na początek','btn',()=>back(topicHash())));
     const wrong=results.filter(x=>!x.r.ok).map(x=>x.t);
     if(wrong.length)a.append(btn('Popraw błędy ('+wrong.length+')','btn ghost',()=>session('cw',shuffle(wrong))));
+    const dw=doPowtorki(P()),ile=dw.tasks.length+dw.cards.length;
+    if(mode==='cw'&&ile)a.append(btn('Powtórka na dziś ('+ile+')','btn ghost',()=>go(topicHash()+'/powtorka')));
     app.append(a);
   }
   next();
@@ -970,7 +1001,7 @@ function flash(cards){
 }
 
 /* ============ start ============ */
-window.nauka={get tematy(){return PKGS;},get stan(){return Z;},stanDoEksportu,odczytajPostep,get wersja(){return WERSJA;},get trwala(){return TRWALA;}};
+window.nauka={harm,doPowtorki,ODSTEPY,get tematy(){return PKGS;},get stan(){return Z;},stanDoEksportu,odczytajPostep,get wersja(){return WERSJA;},get trwala(){return TRWALA;}};
 async function start(){
   app.innerHTML='<p class="counter">Wczytywanie tematów…</p>';
   rejestrujSW();
