@@ -150,6 +150,7 @@ select{font:inherit;font-size:16px;padding:6px;min-height:44px;max-width:100%;co
 .badge.due{border-color:var(--green);color:var(--green);font-weight:600}
 .seg{display:flex;gap:10px;flex-wrap:wrap}
 .seg button{min-height:44px;min-width:110px;border:1.5px solid var(--line);background:transparent;border-radius:8px;padding:8px 16px;font-size:17px}
+.menu button.sel{background:var(--marker);color:var(--markerInk);border-color:var(--marker)}
 .seg button.sel{background:var(--marker);color:var(--markerInk);border-color:var(--marker)}
 .filerow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
 .filerow small{display:block;color:var(--muted);font-size:13px}
@@ -563,7 +564,7 @@ const mastered=(x,temat=CUR)=>{const s=Z.items[itemKey(temat,x.id)];return s&&s.
 function postepTematu(p){const all=[...checkable(p),...p.cards];return {done:all.filter(x=>mastered(x,p.id)).length,all:all.length};}
 
 /* ============ trwałość, wersja, aktualizacje ============ */
-const WERSJA='2026-12-12.3b644249';
+const WERSJA='2026-12-12.20c243e4';
 let TRWALA=null;
 async function trwalosc(){
   if(!(navigator.storage&&navigator.storage.persist)){TRWALA='brak';odswiezStatus();return;}
@@ -615,15 +616,16 @@ const depth=()=>(history.state&&history.state.d)||0;
 function go(hash){history.pushState({d:depth()+1},'',hash);render();}
 function back(fallback){if(depth()>0)history.back();else{history.replaceState({d:0},'',fallback);render();}}
 function zamien(hash){history.replaceState({d:depth()},'',hash);render();} // przejście bez dokładania wpisu historii
+const START='#/start'; // strona startowa = wybór klasy; „Dom” prowadzi tu zawsze
 // „Dom”: wraca na stronę startową i czyści historię aplikacji, więc systemowy „wstecz” nie wraca już do głębokich ekranów
 function dom(){
   const d=depth();
-  if(d<=0){history.replaceState({d:0},'','#/');render();return;}
+  if(d<=0){history.replaceState({d:0},'',START);render();return;}
   let poszlo=false;
-  const f=()=>{poszlo=true;window.removeEventListener('popstate',f);history.replaceState({d:0},'','#/');render();};
+  const f=()=>{poszlo=true;window.removeEventListener('popstate',f);history.replaceState({d:0},'',START);render();};
   window.addEventListener('popstate',f);
   history.go(-d);
-  setTimeout(()=>{if(!poszlo){window.removeEventListener('popstate',f);go('#/');}},600);
+  setTimeout(()=>{if(!poszlo){window.removeEventListener('popstate',f);go(START);}},600);
 }
 function backBtn(fallback,label){const b=h('button','back',label||'‹ Wróć');b.type='button';b.onclick=()=>back(fallback);return b;}
 window.addEventListener('popstate',()=>render());
@@ -633,13 +635,13 @@ let KOMUNIKAT='',KOMUNIKAT_BLAD=false;
 function blad(msg){KOMUNIKAT=msg;KOMUNIKAT_BLAD=true;render();}
 const DOM=document.createElement('button');DOM.type='button';DOM.id='dom';DOM.className='dombtn';DOM.textContent='Dom';DOM.setAttribute('aria-label','Strona startowa');DOM.hidden=true;DOM.onclick=dom;document.body.append(DOM);
 function render(){
-  DOM.hidden=!klasa()||route().length===0; // „Dom” jest zawsze widoczny, poza stroną startową i wyborem klasy
+  DOM.hidden=!klasa()||route()[0]==='start'; // „Dom” jest zawsze widoczny, poza stroną startową (wyborem klasy)
   toTop();app.innerHTML='';
   if(KOMUNIKAT){const n=h('div','note'+(KOMUNIKAT_BLAD?' blad':''),esc(KOMUNIKAT));if(KOMUNIKAT_BLAD)n.setAttribute('role','alert');app.append(n);KOMUNIKAT='';KOMUNIKAT_BLAD=false;}
   const r=route();
   if(r[0]==='ustawienia')return ustawienia();
   if(r[0]==='import')return ekranImportu();
-  if(!klasa())return ekranKlasy();
+  if(!klasa()||r[0]==='start')return ekranKlasy();
   if(r[0]==='t'&&r[1]){
     if(!PKGS[r[1]]){app.append(h('div','note','Nie ma tematu „'+esc(r[1])+'” w tym telefonie.'));history.replaceState({d:depth()},'','#/');return lista();}
     CUR=r[1];if(Z.ustaw.ostatni!==CUR){Z.ustaw.ostatni=CUR;zapiszUstaw();}
@@ -661,9 +663,9 @@ function render(){
 
 /* ============ ekrany: klasa, lista tematów, ustawienia ============ */
 function ekranKlasy(){
-  app.append(h('h1',null,'Nauka'),h('p','subject','Wybierz klasę. Zmienisz ją później w ustawieniach.'));
+  app.append(h('h1',null,'Nauka'),h('p','subject','Wybierz klasę.'));
   const m=h('div','menu');
-  for(const k of ['8','4']){const b=btn('<span>Klasa '+k+'</span><span>›</span>',null,()=>{Z.ustaw.klasa=k;zapiszUstaw();history.replaceState({d:depth()},'','#/');render();});b.dataset.klasa=k;m.append(b);}
+  for(const k of ['8','4']){const b=btn('<span>Klasa '+k+'</span><span>›</span>',k===klasa()?'sel':null,()=>{Z.ustaw.klasa=k;zapiszUstaw();history.replaceState({d:depth()},'','#/');render();});b.dataset.klasa=k;m.append(b);}
   app.append(m,footer());
 }
 function bledy(p=P()){
