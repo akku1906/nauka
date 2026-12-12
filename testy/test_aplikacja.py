@@ -1070,12 +1070,13 @@ def test_27_dom_wraca_na_start_i_czysci_historie(ctx):
         start_z_klasa(ctx, s)
         s.pg.click('[data-temat="mat-e8-figury"]')
         s.pg.wait_for_selector('[data-w="cwiczenia"]')
-        sprawdz(s.pg.locator('.domb').count() == 0, 'ekran tematu ma „‹ Tematy”, więc nie powinien mieć przycisku Dom')
+        sprawdz(s.pg.is_visible('#dom'), 'Dom ma być widoczny także na ekranie tematu')
         s.pg.click('[data-w="cwiczenia"]')
         s.pg.wait_for_selector('.task')
-        sprawdz(s.pg.locator('.domb').count() == 1, 'w serii zadań powinien być przycisk Dom')
-        s.pg.click('.domb')
+        sprawdz(s.pg.is_visible('#dom'), 'w serii zadań Dom ma być widoczny')
+        s.pg.click('#dom')
         s.pg.wait_for_selector('[data-temat]')
+        sprawdz(not s.pg.is_visible('#dom'), 'na stronie startowej przycisk Dom ma być ukryty')
         sprawdz(s.pg.evaluate("location.hash") in ('#/', ''), 'po Dom adres: ' + s.pg.evaluate("location.hash"))
         sprawdz(s.pg.evaluate("history.state&&history.state.d") == 0, 'po Dom historia aplikacji ma być wyczyszczona')
         s.pg.go_back()  # systemowy „wstecz” nie może już wrócić do serii zadań
@@ -1083,10 +1084,12 @@ def test_27_dom_wraca_na_start_i_czysci_historie(ctx):
         sprawdz('#/t/' not in s.pg.url, 'wstecz po Dom wrócił do głębokiego ekranu: ' + s.pg.url)
         # Dom z kompendium, z ustawień i z kartki
         s.idz(ctx.url)
-        for adres, selektor in [('#/t/mat-e8-figury/kompendium', '.doc'), ('#/ustawienia', 'h1:has-text("Ustawienia")')]:
+        for adres, selektor in [('#/t/mat-e8-figury/kompendium', '.doc'), ('#/ustawienia', 'h1:has-text("Ustawienia")'), ('#/t/mat-e8-figury/kartka', 'h1:has-text("Na kartce")')]:
             s.ekran(adres, ctx.url)
             s.pg.wait_for_selector(selektor)
-            s.pg.click('.domb')
+            s.pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")  # także na dole długiej strony
+            sprawdz(s.pg.is_visible('#dom'), f'Dom niewidoczny na {adres}')
+            s.pg.click('#dom')
             s.pg.wait_for_selector('[data-temat]')
         s.bez_bledow()
     finally:

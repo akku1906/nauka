@@ -42,7 +42,7 @@ body{
   min-height:100vh;
 }
 body::before{content:"";position:fixed;top:0;bottom:0;left:14px;width:2px;background:var(--margin);opacity:.7;pointer-events:none}
-main{max-width:640px;margin:0 auto;padding:18px 18px 64px 28px}
+main{max-width:640px;margin:0 auto;padding:18px 18px 96px 28px}
 h1{font-family:"Noto Serif",Georgia,serif;font-weight:700;font-size:30px;line-height:1.15;margin:4px 0 2px}
 h2{font-family:"Noto Serif",Georgia,serif;font-size:21px;margin:28px 0 8px}
 .subject{color:var(--muted);font-size:15px;margin:0}
@@ -63,10 +63,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--marker);outline
 .foot .status.off{border-left-color:var(--red)}
 .foot .links{display:flex;flex-wrap:wrap;gap:8px 16px}
 .foot .links button{background:none;border:0;padding:10px 0;min-height:44px;color:var(--muted);text-decoration:underline;font-size:15px}
-.nav{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;background:var(--paper);margin:0 -4px;padding:0 4px;border-bottom:1px solid transparent}
 .back{background:none;border:0;padding:10px 14px 10px 0;min-height:44px;min-width:44px;color:var(--muted);font-size:16px}
-.domb::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8 8 2.5 14 8M3.8 7v7h8.4V7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8 8 2.5 14 8M3.8 7v7h8.4V7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.domb{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:10px 4px 10px 14px;min-height:44px;min-width:44px;color:var(--ink);font-size:16px;font-weight:600}
+.dombtn{position:fixed;right:14px;bottom:14px;z-index:20;display:inline-flex;align-items:center;gap:7px;min-height:48px;min-width:48px;padding:0 18px 0 14px;border:0;border-radius:24px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.dombtn[hidden]{display:none}
+.z-paskiem .dombtn{bottom:calc(14px + 62px + env(safe-area-inset-bottom))}
+.dombtn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8 8 2.5 14 8M3.8 7v7h8.4V7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8 8 2.5 14 8M3.8 7v7h8.4V7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .figure{margin:12px 0;color:var(--ink)}
 .figure svg{display:block;margin:0 auto;height:auto;max-width:100%}
 .colhead{font-size:14px;color:var(--muted);padding:0 2px}
@@ -157,7 +158,7 @@ select{font:inherit;font-size:16px;padding:6px;min-height:44px;max-width:100%;co
 .update{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper);font-size:16px;z-index:10}
 .update[hidden]{display:none}
 .update .btn{background:var(--paper);color:var(--ink)}
-body.z-paskiem main{padding-bottom:120px}
+body.z-paskiem main{padding-bottom:160px}
 @media (prefers-reduced-motion: no-preference){
   .verdict{animation:in .18s ease-out}
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -562,7 +563,7 @@ const mastered=(x,temat=CUR)=>{const s=Z.items[itemKey(temat,x.id)];return s&&s.
 function postepTematu(p){const all=[...checkable(p),...p.cards];return {done:all.filter(x=>mastered(x,p.id)).length,all:all.length};}
 
 /* ============ trwałość, wersja, aktualizacje ============ */
-const WERSJA='2026-12-12.de0798cc';
+const WERSJA='2026-12-12.3b644249';
 let TRWALA=null;
 async function trwalosc(){
   if(!(navigator.storage&&navigator.storage.persist)){TRWALA='brak';odswiezStatus();return;}
@@ -624,19 +625,15 @@ function dom(){
   history.go(-d);
   setTimeout(()=>{if(!poszlo){window.removeEventListener('popstate',f);go('#/');}},600);
 }
-// pasek u góry ekranu: „Wróć” (albo własna etykieta) i „Dom”; ekran tematu ma etykietę „‹ Tematy”, która już prowadzi na start, więc „Dom” tam nie występuje
-function backBtn(fallback,label){
-  const b=h('button','back',label||'‹ Wróć');b.type='button';b.onclick=()=>back(fallback);
-  const nav=h('div','nav');nav.append(b);
-  if(!label){const d=h('button','domb','<span>Dom</span>');d.type='button';d.setAttribute('aria-label','Strona startowa');d.onclick=dom;nav.append(d);}
-  return nav;
-}
+function backBtn(fallback,label){const b=h('button','back',label||'‹ Wróć');b.type='button';b.onclick=()=>back(fallback);return b;}
 window.addEventListener('popstate',()=>render());
 const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}});
 const topicHash=(id=CUR)=>'#/t/'+encodeURIComponent(id);
 let KOMUNIKAT='',KOMUNIKAT_BLAD=false;
 function blad(msg){KOMUNIKAT=msg;KOMUNIKAT_BLAD=true;render();}
+const DOM=document.createElement('button');DOM.type='button';DOM.id='dom';DOM.className='dombtn';DOM.textContent='Dom';DOM.setAttribute('aria-label','Strona startowa');DOM.hidden=true;DOM.onclick=dom;document.body.append(DOM);
 function render(){
+  DOM.hidden=!klasa()||route().length===0; // „Dom” jest zawsze widoczny, poza stroną startową i wyborem klasy
   toTop();app.innerHTML='';
   if(KOMUNIKAT){const n=h('div','note'+(KOMUNIKAT_BLAD?' blad':''),esc(KOMUNIKAT));if(KOMUNIKAT_BLAD)n.setAttribute('role','alert');app.append(n);KOMUNIKAT='';KOMUNIKAT_BLAD=false;}
   const r=route();
