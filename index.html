@@ -63,7 +63,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--marker);outline
 .foot .status.off{border-left-color:var(--red)}
 .foot .links{display:flex;flex-wrap:wrap;gap:8px 16px}
 .foot .links button{background:none;border:0;padding:10px 0;min-height:44px;color:var(--muted);text-decoration:underline;font-size:15px}
+.nav{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:4;background:var(--paper);margin:0 -4px;padding:0 4px;border-bottom:1px solid transparent}
 .back{background:none;border:0;padding:10px 14px 10px 0;min-height:44px;min-width:44px;color:var(--muted);font-size:16px}
+.domb::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8 8 2.5 14 8M3.8 7v7h8.4V7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8 8 2.5 14 8M3.8 7v7h8.4V7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.domb{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:10px 4px 10px 14px;min-height:44px;min-width:44px;color:var(--ink);font-size:16px;font-weight:600}
 .figure{margin:12px 0;color:var(--ink)}
 .figure svg{display:block;margin:0 auto;height:auto;max-width:100%}
 .colhead{font-size:14px;color:var(--muted);padding:0 2px}
@@ -559,7 +562,7 @@ const mastered=(x,temat=CUR)=>{const s=Z.items[itemKey(temat,x.id)];return s&&s.
 function postepTematu(p){const all=[...checkable(p),...p.cards];return {done:all.filter(x=>mastered(x,p.id)).length,all:all.length};}
 
 /* ============ trwałość, wersja, aktualizacje ============ */
-const WERSJA='2026-12-12.83e9e2d2';
+const WERSJA='2026-12-12.de0798cc';
 let TRWALA=null;
 async function trwalosc(){
   if(!(navigator.storage&&navigator.storage.persist)){TRWALA='brak';odswiezStatus();return;}
@@ -610,7 +613,24 @@ function btn(label,cls,fn){const b=h('button',cls,label);b.type='button';b.oncli
 const depth=()=>(history.state&&history.state.d)||0;
 function go(hash){history.pushState({d:depth()+1},'',hash);render();}
 function back(fallback){if(depth()>0)history.back();else{history.replaceState({d:0},'',fallback);render();}}
-function backBtn(fallback,label){const b=h('button','back',label||'‹ Wróć');b.type='button';b.onclick=()=>back(fallback);return b;}
+function zamien(hash){history.replaceState({d:depth()},'',hash);render();} // przejście bez dokładania wpisu historii
+// „Dom”: wraca na stronę startową i czyści historię aplikacji, więc systemowy „wstecz” nie wraca już do głębokich ekranów
+function dom(){
+  const d=depth();
+  if(d<=0){history.replaceState({d:0},'','#/');render();return;}
+  let poszlo=false;
+  const f=()=>{poszlo=true;window.removeEventListener('popstate',f);history.replaceState({d:0},'','#/');render();};
+  window.addEventListener('popstate',f);
+  history.go(-d);
+  setTimeout(()=>{if(!poszlo){window.removeEventListener('popstate',f);go('#/');}},600);
+}
+// pasek u góry ekranu: „Wróć” (albo własna etykieta) i „Dom”; ekran tematu ma etykietę „‹ Tematy”, która już prowadzi na start, więc „Dom” tam nie występuje
+function backBtn(fallback,label){
+  const b=h('button','back',label||'‹ Wróć');b.type='button';b.onclick=()=>back(fallback);
+  const nav=h('div','nav');nav.append(b);
+  if(!label){const d=h('button','domb','<span>Dom</span>');d.type='button';d.setAttribute('aria-label','Strona startowa');d.onclick=dom;nav.append(d);}
+  return nav;
+}
 window.addEventListener('popstate',()=>render());
 const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}});
 const topicHash=(id=CUR)=>'#/t/'+encodeURIComponent(id);
@@ -974,7 +994,7 @@ function session(mode,list){
     const wrong=results.filter(x=>!x.r.ok).map(x=>x.t);
     if(wrong.length)a.append(btn('Popraw błędy ('+wrong.length+')','btn ghost',()=>session('cw',shuffle(wrong))));
     const dw=doPowtorki(P()),ile=dw.tasks.length+dw.cards.length;
-    if(mode==='cw'&&ile)a.append(btn('Powtórka na dziś ('+ile+')','btn ghost',()=>go(topicHash()+'/powtorka')));
+    if(mode==='cw'&&ile)a.append(btn('Powtórka na dziś ('+ile+')','btn ghost',()=>zamien(topicHash()+'/powtorka')));
     app.append(a);
   }
   next();
